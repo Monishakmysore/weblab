@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Lab 7 - JSON, dates and CSV</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f8; }
+      h1 { color: #1f4e79; }
+      h2 { color: #333; font-size: 18px; margin-bottom: 4px; }
+      .part { background: white; border: 1px solid #ccd; border-radius: 6px;
+              padding: 8px 14px; margin-bottom: 14px; }
+      pre { background: #eef2f5; padding: 8px; margin: 4px 0;
+             white-space: pre-wrap; overflow-wrap: anywhere; }  /* long lines wrap */
+    </style>
+  </head>
+  <body>
+    <h1>Lab 7: JSON, dates and CSV</h1>
+
+    <div class="part">
+      <h2>(a) JSON text to JavaScript object</h2>
+      <pre id="outA"></pre>
+    </div>
+    <div class="part">
+      <h2>(b) JSON results into a date</h2>
+      <pre id="outB"></pre>
+    </div>
+    <div class="part">
+      <h2>(c) JSON to CSV and CSV to JSON</h2>
+      <pre id="outC"></pre>
+    </div>
+
+    <script>
+      // show(): one line on the page (in the box with this id) and in the Console
+      function show(id, line) {
+        console.log(line);
+        document.getElementById(id).textContent += line + "\n";
+      }
+
+      // ---------- (a) JSON text to JavaScript object ----------
+      console.log("(a) JSON text to object");
+      const jsonText = '{"name": "Ananya", "usn": "4MR22CS001", "sem": 5, ' +
+                       '"courses": ["BCS501", "BCS502", "BCS503"]}';
+      show("outA", "JSON text: " + jsonText);
+      const student = JSON.parse(jsonText);
+      show("outA", "typeof: " + typeof jsonText + " -> " + typeof student);
+      show("outA", "Name: " + student.name + ", USN: " + student.usn);
+      show("outA", "Courses: " + student.courses.join(", "));
+
+      // ---------- (b) JSON results into a date ----------
+      console.log("(b) JSON results into a date");
+      const resultsText = '[' +
+        '{"course": "BCS501", "marks": 78, "examDate": "2026-11-16T09:30:00+05:30"},' +
+        '{"course": "BCS502", "marks": 85, "examDate": "2026-11-18T09:30:00+05:30"},' +
+        '{"course": "BCS503", "marks": 69, "examDate": "2026-11-20T14:00:00+05:30"}]';
+
+      // The reviver: turn every "examDate" string into a Date object
+      function dateReviver(key, value) {
+        if (key === "examDate") {
+          return new Date(value);
+        }
+        return value;
+      }
+      const results = JSON.parse(resultsText, dateReviver);
+      for (const r of results) {
+        show("outB", r.course + " (" + r.marks + " marks): exam on "
+             + r.examDate.toDateString() + " at " + r.examDate.getHours() + ":"
+             + String(r.examDate.getMinutes()).padStart(2, "0"));
+      }
+      show("outB", "examDate is a Date: " + (results[0].examDate instanceof Date));
+
+      // ---------- (c) JSON to CSV and CSV to JSON ----------
+      console.log("(c) JSON to CSV and CSV to JSON");
+      const plain = JSON.parse(resultsText);      // no reviver: dates stay text
+      const headers = Object.keys(plain[0]);
+      const lines = [headers.join(",")];
+      for (const row of plain) {
+        lines.push(headers.map(function (h) { return row[h]; }).join(","));
+      }
+      const csv = lines.join("\n");
+      show("outC", "JSON to CSV:");
+      show("outC", csv);
+
+      const csvRows = csv.split("\n");
+      const keys = csvRows[0].split(",");
+      const back = [];
+      for (let i = 1; i < csvRows.length; i++) {
+        const cells = csvRows[i].split(",");
+        const obj = {};
+        for (let j = 0; j < keys.length; j++) {
+          obj[keys[j]] = cells[j];
+        }
+        obj.marks = Number(obj.marks);            // CSV has no numbers: convert
+        back.push(obj);
+      }
+      show("outC", "CSV to JSON:");
+      show("outC", JSON.stringify(back));
+    </script>
+  </body>
+</html>
