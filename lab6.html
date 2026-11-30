@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simple Calculator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #eef2f7;
+      }
+      /* The white card that holds the calculator */
+      .calc {
+        width: 380px;
+        margin: 20px auto;
+        padding: 16px 20px;
+        background-color: white;
+        border: 1px solid #b8c4d2;
+        border-radius: 10px;
+      }
+      h1 {
+        color: #1f3b5a;
+        font-size: 24px;
+        margin-top: 0;
+      }
+      label {
+        display: inline-block;
+        width: 120px;
+      }
+      input {
+        width: 200px;
+        padding: 6px;
+        font-size: 16px;
+      }
+      button {
+        width: 84px;
+        padding: 8px 0;
+        margin: 3px 0;
+        font-size: 14px;
+        background-color: #1f5f99;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #174a78;
+      }
+      .note {
+        color: #555555;
+        font-size: 13px;
+      }
+      #result {
+        min-height: 24px;
+        padding: 10px;
+        font-size: 20px;
+        background-color: #f3f7fb;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calc">
+      <h1>Simple Calculator</h1>
+      <p>
+        <label for="a">First number</label>
+        <input type="text" id="a">
+      </p>
+      <p>
+        <label for="b">Second number</label>
+        <input type="text" id="b">
+      </p>
+      <div>
+        <button onclick="calculate('sum')">Sum</button>
+        <button onclick="calculate('difference')">Difference</button>
+        <button onclick="calculate('product')">Product</button>
+        <button onclick="calculate('quotient')">Quotient</button>
+      </div>
+      <div>
+        <button onclick="calculate('remainder')">Remainder</button>
+        <button onclick="calculate('power')">Power</button>
+        <button onclick="calculate('sqrt')">Square root</button>
+        <button onclick="calculate('square')">Square</button>
+      </div>
+      <p class="note">Square root and Square use only the first number.</p>
+      <p id="result">The answer appears here.</p>
+    </div>
+
+    <script>
+      // Show an answer, in black
+      function showAnswer(text) {
+        let result = document.getElementById("result");
+        result.textContent = text;
+        result.style.color = "black";
+      }
+
+      // Show a problem with the input, in red
+      function showError(text) {
+        let result = document.getElementById("result");
+        result.textContent = text;
+        result.style.color = "crimson";
+      }
+
+      // Runs when any button is clicked; op says which one
+      function calculate(op) {
+        // .value is always a string; trim() removes spaces at both ends
+        let aText = document.getElementById("a").value.trim();
+        let bText = document.getElementById("b").value.trim();
+
+        // 1. Every operation needs the first number
+        if (aText === "") {
+          showError("Please enter the first number.");
+          return;
+        }
+        let a = Number(aText);
+        if (isNaN(a)) {
+          showError("The first number is not a number: " + aText);
+          return;
+        }
+
+        // 2. Square root and square use only the first number
+        if (op === "sqrt") {
+          if (a < 0) {
+            showError("Cannot find the square root of a negative number.");
+          } else {
+            showAnswer("Square root: √" + a + " = " + Math.sqrt(a));
+          }
+          return;
+        }
+        if (op === "square") {
+          showAnswer("Square: " + a + "² = " + (a * a));
+          return;
+        }
+
+        // 3. The other six need the second number too
+        if (bText === "") {
+          showError("Please enter the second number.");
+          return;
+        }
+        let b = Number(bText);
+        if (isNaN(b)) {
+          showError("The second number is not a number: " + bText);
+          return;
+        }
+
+        if (op === "sum") {
+          showAnswer("Sum: " + a + " + " + b + " = " + (a + b));
+        } else if (op === "difference") {
+          showAnswer("Difference: " + a + " - " + b + " = " + (a - b));
+        } else if (op === "product") {
+          showAnswer("Product: " + a + " × " + b + " = " + (a * b));
+        } else if (op === "quotient") {
+          if (b === 0) {
+            showError("Cannot divide by zero.");
+          } else {
+            showAnswer("Quotient: " + a + " ÷ " + b + " = " + (a / b));
+          }
+        } else if (op === "remainder") {
+          if (b === 0) {
+            showError("Cannot find a remainder when dividing by zero.");
+          } else {
+            showAnswer("Remainder: " + a + " % " + b + " = " + (a % b));
+          }
+        } else if (op === "power") {
+          showAnswer("Power: " + a + " ^ " + b + " = " + Math.pow(a, b));
+        }
+      }
+    </script>
+  </body>
+</html>

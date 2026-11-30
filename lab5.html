@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Chronicle - MRIT</title>
+    <style>
+      body {
+        margin: 0;
+        background-color: #f4f1ea;
+        font-family: Georgia, serif;
+      }
+
+      /* header: the name of the paper and the date */
+      header {
+        background-color: #1b2a41;
+        color: white;
+        text-align: center;
+        padding: 12px;
+      }
+      header h1 {
+        font-size: 40px;
+        margin: 0;
+      }
+      header p {
+        font-size: 14px;
+        margin: 4px 0;
+      }
+
+      /* nav: the menu under the name */
+      nav {
+        background-color: #c9a227;
+        text-align: center;
+        padding: 8px;
+      }
+      nav a {
+        color: #1b2a41;
+        font-weight: bold;
+        margin: 0 12px;
+      }
+
+      /* main: two columns, the news on the left and the aside on the right */
+      main {
+        display: flex;
+        gap: 16px;
+        padding: 16px;
+      }
+      .news {
+        flex: 1;
+      }
+
+      /* section: one part of the paper (campus news, sports) */
+      section {
+        background-color: white;
+        color: black;
+        font-size: 16px;
+        padding: 4px 14px;
+        margin-bottom: 16px;
+      }
+      section h2 {
+        color: #8b1e1e;
+        font-size: 24px;
+        border-bottom: 2px solid #8b1e1e;
+      }
+
+      /* article: one news story */
+      article {
+        background-color: #fbfaf6;
+        color: #222222;
+        font-size: 15px;
+        padding: 2px 12px;
+        margin-bottom: 12px;
+        border-left: 4px solid #c9a227;
+      }
+      article h3 {
+        color: #1b2a41;
+        font-size: 20px;
+        margin-bottom: 4px;
+      }
+      /* only the dates inside a story: the header's date keeps its white */
+      article time {
+        color: #8b1e1e;
+        font-size: 13px;
+      }
+
+      /* figure: a picture with its caption */
+      figure {
+        background-color: #e8e2d4;
+        text-align: center;
+        padding: 8px;
+        margin: 8px 0;
+      }
+      figcaption {
+        color: #555555;
+        font-size: 13px;
+        font-style: italic;
+      }
+
+      /* aside: the side column */
+      aside {
+        width: 230px;
+        background-color: #fff6d6;
+        color: #3d3000;
+        font-size: 14px;
+        padding: 4px 12px;
+      }
+      aside h2 {
+        font-size: 18px;
+      }
+
+      /* table: the test dates inside the aside */
+      table {
+        width: 100%;
+        background-color: white;
+        color: black;
+        font-size: 13px;
+        border-collapse: collapse;
+      }
+      th, td {
+        border: 1px solid #b8a15a;
+        padding: 4px;
+      }
+      th {
+        background-color: #1b2a41;
+        color: white;
+      }
+
+      /* footer: the bottom of the page */
+      footer {
+        background-color: #1b2a41;
+        color: #dddddd;
+        font-size: 13px;
+        text-align: center;
+        padding: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Campus Chronicle</h1>
+      <p>The student newspaper of MRIT, Mysuru</p>
+      <p><time datetime="2026-09-23">Wednesday, 23 September 2026</time> | Volume 3, Number 12</p>
+    </header>
+
+    <nav>
+      <a href="#campus">Campus</a>
+      <a href="#sports">Sports</a>
+      <a href="#notices">Notices</a>
+    </nav>
+
+    <main>
+      <div class="news">
+        <section id="campus">
+          <h2>Campus news</h2>
+          <article>
+            <h3>Students build their first web pages</h3>
+            <p><time datetime="2026-09-22">22 September 2026</time></p>
+            <figure>
+              <img src="campus.svg" alt="Drawing of the college main block with a red roof" width="300" height="200">
+              <figcaption>The main block of the college.</figcaption>
+            </figure>
+            <p>This week, fifth-semester CSE students started the Web Technology Lab.
+              In the first class, every student made a page with a title, headings and a paragraph.</p>
+          </article>
+          <article>
+            <h3>Library gets new books on web design</h3>
+            <p><time datetime="2026-09-21">21 September 2026</time></p>
+            <figure>
+              <img src="books.svg" alt="Coloured books standing on a shelf" width="300" height="200">
+              <figcaption>Some of the new books on the shelf.</figcaption>
+            </figure>
+            <p>Forty new books on HTML, CSS and JavaScript are now in the library.
+              Students can borrow two books at a time.</p>
+          </article>
+        </section>
+
+        <section id="sports">
+          <h2>Sports</h2>
+          <article>
+            <h3>CSE wins the inter-branch cricket final</h3>
+            <p><time datetime="2026-09-20">20 September 2026</time></p>
+            <p>The CSE team beat ECE by six wickets on the college ground.
+              Rahul scored 48 runs and Kavya took three wickets.</p>
+          </article>
+        </section>
+      </div>
+
+      <aside id="notices">
+        <h2>Notices</h2>
+        <p>CIE test 1 for the fifth semester:</p>
+        <table>
+          <tr>
+            <th>Date</th>
+            <th>Course</th>
+          </tr>
+          <tr>
+            <td>6 Oct</td>
+            <td>BCS501</td>
+          </tr>
+          <tr>
+            <td>7 Oct</td>
+            <td>BCS502</td>
+          </tr>
+          <tr>
+            <td>8 Oct</td>
+            <td>BCS503</td>
+          </tr>
+        </table>
+        <h2>Coming up</h2>
+        <ul>
+          <li>Blood donation camp on Friday.</li>
+          <li>Coding contest on 10 October.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Campus Chronicle, MRIT, Mysuru.
+        A practice page for the Web Technology Lab: the news is made up.</p>
+    </footer>
+  </body>
+</html>

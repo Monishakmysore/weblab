@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Time Table</title>
+    <style>
+      table, th, td {
+        border: 1px solid black;
+      }
+      table {
+        border-collapse: collapse;
+      }
+      th, td {
+        padding: 6px 8px;
+        text-align: center;
+      }
+      /* The title of the table: bigger and bold */
+      caption {
+        font-size: 22px;
+        font-weight: bold;
+        padding: 8px;
+      }
+      /* All header cells: the time row and the day column */
+      th {
+        background-color: steelblue;
+        color: white;
+      }
+      /* Row colours: the days take turns */
+      .row-a {
+        background-color: lavender;
+      }
+      .row-b {
+        background-color: lightcyan;
+      }
+      /* Cell colours */
+      .lab {
+        background-color: lightgreen;
+      }
+      .elective {
+        background-color: pink;
+      }
+      .break {
+        background-color: lightgray;
+      }
+      /* The footer rows */
+      .foot {
+        background-color: whitesmoke;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>MRIT, Mysuru — Department of CSE</h1>
+
+    <table>
+      <caption>Time Table: 5th Semester, Section A</caption>
+
+      <!-- Table header: the times of the periods -->
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>9:00-9:55</th>
+          <th>9:55-10:50</th>
+          <th>10:50-11:05</th>
+          <th>11:05-12:00</th>
+          <th>12:00-12:55</th>
+          <th>12:55-1:45</th>
+          <th>1:45-2:40</th>
+          <th>2:40-3:35</th>
+          <th>3:35-4:30</th>
+        </tr>
+      </thead>
+
+      <!-- Table body: one row per day, 10 columns in each -->
+      <tbody>
+        <tr class="row-a">
+          <th>Monday</th>
+          <td>SEPM</td>
+          <td>CN</td>
+          <td rowspan="6" class="break">Tea<br>break</td>
+          <td>TOC</td>
+          <td class="elective">AI</td>
+          <td rowspan="6" class="break">Lunch<br>break</td>
+          <td colspan="2" class="lab">WT Lab (A1)<br>Mini Project (A2)</td>
+          <td>RMI</td>
+        </tr>
+        <tr class="row-b">
+          <th>Tuesday</th>
+          <td>TOC</td>
+          <td>SEPM</td>
+          <td>CN</td>
+          <td>RMI</td>
+          <td>EVS</td>
+          <td>TOC</td>
+          <td>Library</td>
+        </tr>
+        <tr class="row-a">
+          <th>Wednesday</th>
+          <td>CN</td>
+          <td>TOC</td>
+          <td class="elective">AI</td>
+          <td>SEPM</td>
+          <td colspan="2" class="lab">Mini Project (A1)<br>WT Lab (A2)</td>
+          <td>RMI</td>
+        </tr>
+        <tr class="row-b">
+          <th>Thursday</th>
+          <td>SEPM</td>
+          <td>CN</td>
+          <td>TOC</td>
+          <td>RMI</td>
+          <td>CN</td>
+          <td>SEPM</td>
+          <td>Mentoring</td>
+        </tr>
+        <tr class="row-a">
+          <th>Friday</th>
+          <td>TOC</td>
+          <td class="elective">AI</td>
+          <td>SEPM</td>
+          <td>CN</td>
+          <td>EVS</td>
+          <td>TOC</td>
+          <td>Library</td>
+        </tr>
+        <tr class="row-b">
+          <th>Saturday</th>
+          <td>CN</td>
+          <td>SEPM</td>
+          <td>TOC</td>
+          <td>RMI</td>
+          <td colspan="3">Sports and club activities</td>
+        </tr>
+      </tbody>
+
+      <!-- Table footer: the colour key and the course names -->
+      <tfoot>
+        <tr class="foot">
+          <td colspan="2" class="lab">Lab hours</td>
+          <td colspan="2" class="elective">Elective hours</td>
+          <td colspan="6">A1 and A2 are the two lab batches of Section A.</td>
+        </tr>
+        <tr class="foot">
+          <td colspan="10">
+            SEPM: BCS501 Software Engineering &amp; Project Management |
+            CN: BCS502 Computer Networks |
+            TOC: BCS503 Theory of Computation |
+            WT Lab: BCSL504 Web Technology Lab |
+            AI: BCS515B Artificial Intelligence (elective) |
+            Mini Project: BCS586 |
+            RMI: BRMK557 Research Methodology and IPR |
+            EVS: BCS508 Environmental Studies and E-Waste Management
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </body>
+</html>
